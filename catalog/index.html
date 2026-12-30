@@ -4,105 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Imperial Marble Arts — L'Art de la Pierre · Architectural Stone Catalog</title>
-  <meta name="description" content="Imperial Marble Arts — 25 years of Makrana marble craftsmanship. Browse 131 marble mandirs, CNC jali architecture, stone basins, monolith bath tubs, fountains, pietra dura inlays, and bespoke sculptures.">
+  <meta name="description" content="Imperial Marble Arts — 25 years of Makrana marble craftsmanship. Explore 131 marble mandirs, CNC jali architecture, stone basins, monolith bath tubs, fountains, pietra dura inlays, and bespoke sculptures.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sree+Krushnadevaraya&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Sree+Krushnadevaraya&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Sticky Navigation Header -->
+  <!-- Refined Minimal Sticky Header -->
   <header class="site-header" id="top">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="Imperial Marble Arts Home">
-        <span class="brand-mark">IMA</span>
-        <span class="brand-text">
-          <strong>Imperial Marble Arts</strong>
-          <small>Makrana · Est. 2001</small>
-        </span>
+        <span class="brand-title">Imperial Marble Arts</span>
+        <span class="brand-sub">Makrana · Est. 2001</span>
       </a>
 
-      <div class="header-search-wrap">
-        <label class="sr-only" for="catalogSearch">Search stone works</label>
-        <input
-          type="search"
-          class="header-search"
-          id="catalogSearch"
-          placeholder="Search mandir, onyx, fountain, PL. 012..."
-          autocomplete="off"
-        >
-        <button class="search-clear" id="searchClearBtn" type="button" aria-label="Clear search" hidden>×</button>
-      </div>
+      <nav class="header-links" aria-label="Primary sections">
+        <a href="#lookbookStage">Lookbook</a>
+        <a href="#catalogStart">Archive <em id="headerTotalCount">131</em></a>
+        <a href="#chapter-films">Films</a>
+      </nav>
 
-      <div class="header-actions">
-        <button class="btn-outline" id="openLookbookBtn" type="button">3D Lookbook</button>
-        <a class="btn-primary" href="https://wa.me/919460406628" target="_blank" rel="noopener">WhatsApp ↗</a>
+      <div class="header-right">
+        <div class="search-field">
+          <label class="sr-only" for="catalogSearch">Search stone works</label>
+          <input
+            type="search"
+            id="catalogSearch"
+            placeholder="Search mandir, onyx, fountain..."
+            autocomplete="off"
+          >
+          <button class="search-clear" id="searchClearBtn" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+        <a class="concierge-link" href="https://wa.me/919460406628" target="_blank" rel="noopener">Concierge ↗</a>
       </div>
     </div>
-
-    <!-- Scrollable Category Filter Strip -->
-    <nav class="category-bar" aria-label="Catalog Categories">
-      <div class="category-bar-inner">
-        <div class="category-pills" id="categoryPills"></div>
-        <span class="catalog-count" id="catalogCount">131 Works · 3 Films</span>
-      </div>
-    </nav>
   </header>
 
   <main>
-    <!-- Editorial Hero + Featured Works (Uncropped Clear Gallery Tiles) -->
-    <section class="hero-section" aria-label="Atelier Introduction">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <span class="hero-kicker">Édition I · MMXXVI · 25 Years of Makrana Craftsmanship</span>
-          <h1>L'Art de la Pierre<br><em>Heirloom Stone Architecture</em></h1>
-          <p class="hero-lead">
-            Carved in solid Makrana white marble, Baswada purple, pink onyx, golden sandstone, and semi-precious pietra dura. Explore our complete studio archive of sanctuaries, basins, monolith tubs, fountains, and architectural stonework.
-          </p>
-          <div class="hero-stats">
-            <div><strong id="heroWorksCount">131</strong><span>Curated Plates</span></div>
-            <div><strong>8</strong><span>Stone Disciplines</span></div>
-            <div><strong id="heroFilmsCount">3</strong><span>Atelier Films</span></div>
-          </div>
-          <div class="hero-cta-row">
-            <a class="btn-hero-primary" href="#catalogStart">Browse All Works ↓</a>
-            <button class="btn-hero-secondary" id="heroLookbookBtn" type="button">Open 3D Lookbook</button>
-          </div>
+    <!-- Act I: Interactive 3D Editorial Magazine Stage (Scrollable Past) -->
+    <section class="lookbook-hero" id="lookbookStage" aria-label="Interactive 3D Editorial Lookbook">
+      <div class="lookbook-intro">
+        <span class="eyebrow">Édition I · MMXXVI · 25 Years of Makrana Craftsmanship</span>
+        <h1>L'Art de la Pierre</h1>
+      </div>
+
+      <div class="book-shell">
+        <div class="pages" id="magazinePages" aria-live="polite">
+          <!-- Dynamic 3D spreads injected by script.js -->
         </div>
 
-        <div class="hero-showcase" id="heroShowcase" aria-label="Signature Atelier Highlights">
-          <!-- Populated dynamically with 4 uncropped featured plates -->
+        <!-- Mobile Single-Spread Editorial View -->
+        <div class="mobile-lookbook" id="mobileLookbook"></div>
+      </div>
+
+      <div class="lookbook-meta-bar">
+        <div class="spread-controls-row">
+          <button class="spread-step-btn" id="spreadPrevBtn" type="button" aria-label="Previous spread">← Prev</button>
+          <span class="spread-status" id="spreadStatus">01 · Couverture &amp; Atelier</span>
+          <button class="spread-step-btn" id="spreadNextBtn" type="button" aria-label="Next spread">Next →</button>
         </div>
+        <a class="scroll-cue" href="#catalogStart">Scroll to Complete Archive · <span id="cueWorksCount">131</span> Works ↓</a>
       </div>
     </section>
 
-    <!-- Main Scrollable Architectural Catalog -->
-    <section class="catalog-main" id="catalogStart" aria-label="Complete Stone Catalog">
-      <div class="catalog-container" id="catalogSections">
-        <!-- Category chapters and crisp gallery grids injected by script.js -->
+    <!-- Act II: Complete Scrollable Architectural Archive -->
+    <section class="archive-section" id="catalogStart" aria-label="Complete Stone Catalog">
+      <!-- Sleek Sticky Discipline Filter Strip -->
+      <div class="discipline-bar">
+        <div class="discipline-inner">
+          <div class="discipline-tabs" id="categoryPills" role="tablist" aria-label="Stone Categories"></div>
+          <span class="results-counter" id="catalogCount">131 Works · 3 Films</span>
+        </div>
+      </div>
+
+      <div class="archive-container" id="catalogSections">
+        <!-- Chapter masonry sections injected by script.js -->
       </div>
     </section>
   </main>
 
-  <!-- Atelier Footer -->
+  <!-- Minimal Atelier Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>
-        <div class="footer-brand">IMPERIAL MARBLE ARTS</div>
-        <p class="footer-sub">25 Years of Makrana Marble Craftsmanship · Custom Dimensions &amp; Worldwide Delivery</p>
+      <div class="footer-left">
+        <strong>IMPERIAL MARBLE ARTS</strong>
+        <span>25 Years of Makrana Marble Craftsmanship · Custom Dimensions &amp; Worldwide Delivery</span>
       </div>
-      <div class="footer-links">
+      <div class="footer-right">
         <a href="tel:+919460406628">+91 94604 06628</a>
         <a href="mailto:studio@imperialmarblearts.com">studio@imperialmarblearts.com</a>
-        <a class="btn-primary" href="https://wa.me/919460406628" target="_blank" rel="noopener">WhatsApp Concierge ↗</a>
+        <a class="concierge-link" href="https://wa.me/919460406628" target="_blank" rel="noopener">WhatsApp Atelier ↗</a>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Back-to-Top Button -->
   <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Back to top" hidden>↑ Top</button>
 
-  <!-- Specimen Lightbox Modal (Opened when clicking any image or film) -->
+  <!-- Museum Specimen Lightbox Modal -->
   <dialog class="specimen-dialog" id="specimenDialog" aria-labelledby="specimenTitle">
     <div class="specimen-shell">
       <button class="specimen-close" id="specimenCloseBtn" type="button" aria-label="Close viewer">×</button>
@@ -128,25 +127,6 @@
           <button class="specimen-nav-btn" id="specimenNextBtn" type="button">Next →</button>
         </div>
       </div>
-    </div>
-  </dialog>
-
-  <!-- Optional 3D Editorial Lookbook Modal -->
-  <dialog class="lookbook-dialog" id="lookbookDialog" aria-label="3D Editorial Magazine Lookbook">
-    <div class="lookbook-topbar">
-      <span class="lookbook-label" id="lookbookSpreadTitle">01 · Couverture &amp; Atelier</span>
-      <div class="lookbook-controls">
-        <button class="lookbook-nav-btn" id="lookbookPrevBtn" type="button">← Prev Spread</button>
-        <span class="lookbook-counter" id="lookbookCounter">1 / 10</span>
-        <button class="lookbook-nav-btn" id="lookbookNextBtn" type="button">Next Spread →</button>
-        <button class="lookbook-close" id="lookbookCloseBtn" type="button" aria-label="Close 3D lookbook">Close ×</button>
-      </div>
-    </div>
-    <div class="lookbook-stage">
-      <div class="pages" id="magazinePages">
-        <!-- Dynamic 3D spreads injected by script.js -->
-      </div>
-      <div class="lookbook-mobile-view" id="lookbookMobileView"></div>
     </div>
   </dialog>
 
